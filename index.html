@@ -2016,7 +2016,7 @@ updateTermOptions();
 #fs-config .fs-panel[hidden]{display:none!important}
 #fs-config h2{font-size:27px;margin:0;text-align:center}
 #fs-config .fs-intro{font-size:14px;color:var(--muted);line-height:1.45;margin:0 auto 4px;text-align:center;max-width:620px}
-.fs-panel-grid{column-count:2;column-gap:12px}
+.fs-panel-grid{column-count:1}
 .fs-panel-grid>.fs-panel{display:inline-block;width:100%;margin:0 0 12px;break-inside:avoid;vertical-align:top}
 .fs-panel{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
 #fs-config .fs-panel-grid>.fs-panel>summary{list-style:none;padding:17px 19px;font-weight:850;font-size:17px;cursor:default;background:var(--blue-pale);display:flex;justify-content:space-between;align-items:center;gap:14px}
@@ -2070,13 +2070,14 @@ button.fs-benefit-row{cursor:pointer}.fs-benefit-main{background:rgba(255,255,25
 .fs-result-total{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 13px;border-bottom:1px solid rgba(255,255,255,.22)}
 .fs-result-total span{font-size:13px}.fs-result-total b{font-size:20px;white-space:nowrap}
 .fs-result-deposit{background:#fff;color:#344054;border-color:#e4e9f0}.fs-result-deposit .fs-result-card-title{background:#eef2f6;color:#475467}.fs-result-deposit .fs-result-total{border-color:#e4e9f0}
+.fs-result-iis{background:#fff;color:#344054;border-color:#cddbf3}.fs-result-iis .fs-result-card-title{background:#edf3ff;color:#2457bd}.fs-result-iis .fs-result-total,.fs-result-iis .fs-result-detail{border-color:#dbe5f5}.fs-result-iis .fs-result-effects-title{color:#667085}
 .fs-result-effects-title{padding:9px 13px 5px;font-size:11px;font-weight:800;opacity:.72;text-transform:uppercase;letter-spacing:.04em}
 .fs-result-detail{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border:0;border-top:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;text-align:left;font:inherit}
 button.fs-result-detail{cursor:pointer}.fs-result-detail span{font-size:12px;line-height:1.25}.fs-result-detail small{display:block;margin-top:2px;opacity:.7}.fs-result-detail b{font-size:14px;white-space:nowrap}.fs-result-tax{color:#8a4c00;background:#fff3d4;border-top:1px solid #f1d596}.fs-result-tax b{color:#a85c00}
-.fs-result-advantage{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px 14px;margin-top:12px;padding:15px 16px;border:1px solid rgba(255,255,255,.35);border-radius:16px;background:rgba(255,255,255,.18)}
+.fs-result-advantage{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px 14px;margin-top:12px;padding:15px 16px;border:1px solid #bfe7d2;border-radius:16px;background:#e9f8f1;color:#215b44}
 .fs-result-advantage span{font-size:15px;font-weight:850}.fs-result-advantage b{font-size:24px;color:#087a51;white-space:nowrap}.fs-result-advantage small{grid-column:1/-1;opacity:.8}
-.fs-result-foot{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:10px;font-size:12px;opacity:.9}.fs-result-foot b{margin-left:5px}
-@media(max-width:700px){.fs-panel-grid{column-count:1}.fs-result-compare{grid-template-columns:1fr}.fs-result-total b{font-size:18px}.fs-result-advantage b{font-size:20px}}
+.fs-result-foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.fs-result-stat{padding:13px 14px;border:1px solid #d5e0ea;border-radius:14px;background:#fff;color:#344054}.fs-result-stat span{display:block;color:#667085;font-size:12px}.fs-result-stat b{display:block;margin-top:5px;font-size:17px;color:#172033}
+@media(max-width:700px){.fs-result-compare{grid-template-columns:1fr}.fs-result-total b{font-size:18px}.fs-result-advantage b{font-size:20px}.fs-result-foot{grid-template-columns:1fr}}
 @media(max-width:600px){#fs-config{gap:9px;margin-top:22px}#fs-config .fs-panel-grid>.fs-panel>summary{padding:14px 15px}.fs-panel>.step{padding:14px 15px 2px}.fs-line text{font-size:10px}.fs-event text{font-size:8px}.fs-end-label text{font-size:9px}.fs-result-advantage{grid-template-columns:1fr}.fs-result-advantage b{text-align:left}.fs-benefit-row{padding:11px 12px;gap:10px}.fs-benefit-row b{font-size:15px}.fs-benefit-main b{font-size:17px}}
 </style>
 <script>/* FS-only presentation layer over the unmodified pre-analytics planner functions.
@@ -2171,7 +2172,7 @@ renderResult=function(){
     </section>
   </div>
   <div class="fs-result-advantage"><span>Преимущество ИИС перед вкладом</span><b>${sign}${fmt(Math.abs(diff))}</b>${state.mode==='goal'?`<small>Экономия по сроку: ${termSaving}</small>`:''}</div>
-  <div class="fs-result-foot"><span>Внесено за весь срок <b>${fmt(r.totalContrib)}</b></span><span>Инвестиционный результат <b>${fmt(earned)}</b></span></div>`;
+  <div class="fs-result-foot"><div class="fs-result-stat"><span>Внесено за весь срок</span><b>${fmt(r.totalContrib)}</b></div><div class="fs-result-stat"><span>Инвестиционный результат</span><b>${fmt(earned)}</b></div></div>`;
   const mock=$('goalProgressWrap').querySelector('.planner-showcase');if(mock)mock.remove();
   for(const slider of document.querySelectorAll('#capitalOptimizationYearsSlider,#optimizationYearsSlider'))slider.max=slider.id==='optimizationYearsSlider'?180:15;
   const opt=$('goalProgressWrap').querySelector('.optimization p');if(opt&&state.mode==='goal')opt.textContent='Выберите срок до 15 лет — покажем необходимое пополнение для той же цели.';
