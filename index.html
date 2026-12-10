@@ -52,13 +52,13 @@ form{display:grid;gap:14px}.form-grid{display:grid;grid-template-columns:repeat(
       <div class="art" aria-hidden="true"><svg viewBox="0 0 380 155" preserveAspectRatio="xMidYMid meet"><defs><pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#9ebcff" opacity=".50"/></pattern></defs><rect x="0" y="0" width="380" height="150" fill="url(#dots)"/><path d="M8 135C65 136 101 118 140 107s88-28 116-42 68-34 105-53" fill="none" stroke="#aadabb" stroke-width="4"/><path d="M8 135C62 134 114 130 153 121s82-19 118-29 65-19 90-26" fill="none" stroke="#a8c6ff" stroke-width="3" stroke-dasharray="7 6"/><circle cx="8" cy="135" r="5" fill="#fff"/><circle cx="361" cy="12" r="5.5" fill="#c6f4ce"/><path d="m361 60 6 6-6 6-6-6z" fill="#c8dafe"/></svg></div>
       <div class="intro-foot"><span>ИИС-3 / вклад</span><span>1–15 лет</span></div>
     </aside>
-    <div class="start-panel panel"><div class="eyeb">Шаг 1 из 2</div><h2>Параметры плана</h2><p class="sub">Пример уже заполнен. Замените цифры на свои.</p>
+    <div class="start-panel panel"><div class="eyeb">Шаг 1 из 2</div><h2>Выберите сценарий</h2><p class="sub">Параметры и результат откроются на следующем экране.</p>
       <div class="modes" role="group" aria-label="Сценарий планирования">
         <button type="button" class="mode active" id="modeSum" aria-pressed="true"><svg aria-hidden="true"><use href="#i-sum"/></svg><span>От суммы</span></button>
         <button type="button" class="mode" id="modeGoal" aria-pressed="false"><svg aria-hidden="true"><use href="#i-goal"/></svg><span>От цели</span></button>
       </div>
       <p id="modeHelp" class="mode-help">Вы задаёте взнос — планер показывает итог.</p>
-      <div id="formHome">
+      <div id="formHome" hidden>
         <form id="planForm" novalidate>
           <div class="field" id="goalKindField" hidden><label for="goalKind">На что копим</label><select id="goalKind"><option>Квартира</option><option>Пенсия</option><option>Автомобиль</option><option>Путешествие</option><option>Детям</option><option>Своя цель</option></select></div>
           <div class="field" id="nameField" hidden><label for="goalName">Название цели</label><input id="goalName" type="text" maxlength="80" autocomplete="off" placeholder="Например, образование"></div>
@@ -77,13 +77,12 @@ form{display:grid;gap:14px}.form-grid{display:grid;grid-template-columns:repeat(
                 <button type="button" data-profile="high" aria-pressed="false"><span><strong>Агрессивный</strong><small>Акции, структурные продукты</small></span><b>45%</b></button>
               </div></details><small class="help" id="riskHelp">Сценарная доходность в год, не обещание. Возможен убыток.</small></div>
           <div class="field"><label for="incomeChoice">Прочий облагаемый доход за год</label>
-            <select id="incomeChoice"><option value="0">0 ₽ — нет другого дохода</option><option value="1200000" selected>1 200 000 ₽ · ступень 13%</option><option value="3000000">3 000 000 ₽ · ступень 15%</option><option value="8000000">8 000 000 ₽ · ступень 18%</option><option value="30000000">30 000 000 ₽ · ступень 20%</option><option value="60000000">60 000 000 ₽ · ступень 22%</option><option value="custom">Указать точную сумму</option></select>
-            <small class="help">Например, зарплата до НДФЛ за год. Не включайте доход от ИИС или вклада из этого плана.</small></div>
+            <select id="incomeChoice"><option value="0" selected>0 ₽ — не учитывать</option><option value="1200000">1 200 000 ₽</option><option value="3000000">3 000 000 ₽</option><option value="8000000">8 000 000 ₽</option><option value="30000000">30 000 000 ₽</option><option value="60000000">60 000 000 ₽</option><option value="custom">Указать точную сумму</option></select>
+            <small class="help">Необязательное допущение для общей прогрессивной базы НДФЛ с 2027 года. Если неизвестно, оставьте 0 ₽. Доход от этого ИИС или вклада здесь не повторяйте.</small></div>
           <div class="field" id="exactField" hidden><label for="exactIncome">Точная годовая база, ₽</label><input class="money-input" id="exactIncome" type="text" inputmode="numeric" autocomplete="off" value="1 200 000"></div>
           <div class="field"><label for="reinvest">Куда направлять вычет</label><select id="reinvest"><option value="no">На банковский счёт</option><option value="yes">Реинвестировать на ИИС</option></select></div>
+          <div class="field"><label for="taxRate">Ставка НДФЛ для вычета на взнос</label><select id="taxRate"><option value="0">0%</option><option value="0.13" selected>13%</option><option value="0.15">15%</option><option value="0.18">18%</option><option value="0.20">20%</option><option value="0.22">22%</option></select></div>
           <details class="fold extras"><summary>Уточнить допущения</summary><div class="fold-body">
-            <div class="field"><label for="eligibleChoice">Доход, с которого доступен вычет</label><select id="eligibleChoice"><option value="all">Весь указанный доход</option><option value="none">Нет подходящего НДФЛ</option><option value="part">Только часть дохода</option></select></div>
-            <div class="field" id="eligibleField" hidden><label for="eligible">Подходящая база, ₽ в год</label><input id="eligible" class="money-input" type="text" inputmode="numeric" autocomplete="off" value="400 000"></div>
             <div class="field"><label for="rateChoice">Доходность ИИС</label><select id="rateChoice"><option value="profile">По риск-профилю</option><option value="custom">Свой сценарий, включая убыток</option></select></div>
             <div class="field" id="rateField" hidden><label for="customRate">Своя ставка, % годовых</label><input id="customRate" type="text" inputmode="decimal" autocomplete="off" value="0"><small class="help">От −90 до 100%. Исходные профили остаются без изменений.</small></div>
           </div></details>
@@ -97,7 +96,7 @@ form{display:grid;gap:14px}.form-grid{display:grid;grid-template-columns:repeat(
 </section>
 <section id="result" class="view" hidden aria-labelledby="resultTitle">
   <div class="head-row"><div><div class="eyeb">Шаг 2 из 2 <span class="mid-dot">/</span> <span id="resMode"></span></div><h1 id="resultTitle" tabindex="-1">Ваш результат</h1><p class="sub" id="resSummary"></p></div><button id="back" class="btn secondary" type="button">К началу</button></div>
-  <details id="editor" class="fold edit-fold"><summary>Изменить параметры плана</summary><div id="editHome" class="fold-body"></div></details>
+  <details id="editor" class="fold edit-fold" open><summary>Параметры плана</summary><div id="editHome" class="fold-body"></div></details>
   <p id="invalidResult" class="error" hidden>Измените выделенное поле, чтобы увидеть актуальный результат.</p>
   <div id="display">
     <div class="totals">
@@ -137,7 +136,7 @@ form{display:grid;gap:14px}.form-grid{display:grid;grid-template-columns:repeat(
     </div>
     <details class="fold rules"><summary>Условия ИИС и налоговые допущения</summary><div class="fold-body">
       <p>Сценарий резидента РФ. С первого модельного года применена пятиступенчатая шкала, вступающая в силу 01.01.2027: 13% до 2,4 млн ₽, 15% от 2,4 до 5 млн, 18% от 5 до 20 млн, 20% от 20 до 50 млн, 22% сверх 50 млн. Повышенная ставка применяется только к превышению. Прочий годовой доход принят постоянным; ИИС и вклад — альтернативы, их доходы друг с другом не складываются.</p>
-      <p>При вычете на взносы учитываем подходящую базу и предельные ступени. Один свой ИИС, общий лимит долгосрочных сбережений 400 000 ₽ в год свободен, налог уплачен, иных вычетов нет. Сумма возврата — разница НДФЛ до и после вычета. Возврат за прошлый год поступает условно в конце первого периода следующего года; фактический срок отличается. Реинвестированный возврат учитываем как новое денежное пополнение. Последний возврат не входит в остаток на ИИС.</p>
+      <p>Вычет на взнос рассчитывается, как в исходном планере: взносы в пределах 400 000 ₽ за год × выбранная ставка подходящего НДФЛ. Прочий доход выше используется только для прогрессивной шкалы налога на инвестиционный результат и не меняет вычет. Предполагаем, что подходящего фактически уплаченного НДФЛ достаточно, общий лимит долгосрочных сбережений свободен, иных вычетов нет. Возврат за прошлый год поступает условно в первом периоде следующего года; фактический срок отличается. Реинвестированный возврат учитываем как новое пополнение. Последний возврат не входит в остаток на ИИС.</p>
       <p>Счёт в конце горизонта не закрываем. При сохранении права на льготы резервируем НДФЛ с результата сверх 30 млн ₽, как при последующей реализации в отдельном налоговом году с той же прочей базой. Лимит общий для ИИС, закрытых в одном году. В год фактического льготного закрытия вычет на взносы по этому договору, как правило, уже не предоставляется.</p>
       <p>Срок для льгот зависит от года открытия: 2024–2026 — 5 лет; 2027 — 6; 2028 — 7; 2029 — 8; 2030 — 9; далее — 10. Условные результаты на более коротком горизонте не означают, что их можно вывести досрочно без потери льгот.</p>
       <p>Доход на отложенном налоге считаем отдельно: сравниваем два портфеля с одинаковыми собственными взносами и доходностью, без вычетов. Из разницы между капиталом без ежегодного удержания и с таким удержанием вычитаем сумму этих налогов. Это эффект реинвестирования, а не льгота по вкладу.</p>
@@ -157,28 +156,28 @@ form{display:grid;gap:14px}.form-grid{display:grid;grid-template-columns:repeat(
   const frequencyValid=f=>Object.prototype.hasOwnProperty.call(freq,f);
   const pos=x=>Math.max(0,x);
   const rnd=x=>Math.round(x+1e-8);
-  function tax(base){let taxable=pos(base),sum=0,from=0; for(const [to,r] of scale){sum+=Math.max(0,Math.min(taxable,to)-from)*r;if(taxable<=to)break;from=to;}return rnd(sum);}
+  function tax(base){let taxable=pos(base),sum=0,from=0; for(const [to,r] of scale){sum+=Math.max(0,Math.min(taxable,to)-from)*r;if(taxable<=to)break;from=to;}return sum;}
   const extraTax=(base,gain)=>tax(base+pos(gain))-tax(base);
   function depositRate(year){const n=year-firstYear;if(n<0)throw RangeError('Год вне сценария');return n<3?mids[n]:Math.max(7.5,mids[2]+(n-2)*(mids[2]-mids[0])/2);}
   function allowance(year){return year===firstYear?160000:rnd(1e6*depositRate(year-1)/100);}
-  function deduction(income,eligible,contrib){const d=Math.min(400000,pos(eligible),income,pos(contrib));return tax(income)-tax(income-d);}
+  function deduction(contrib,taxRate){return Math.min(Math.max(contrib,0),400000)*taxRate;}
   function simulate(p,detailed=true){
-    const {years,initial,regular=0,rate,frequency,income=0,reinvest=false}=p;
-    const eligible=p.eligibleIncome??income;
+    const {years,initial,regular=0,rate,frequency,income=0,taxRate=0,reinvest=false}=p;
     if(!Number.isInteger(years)||years<1||years>15||!frequencyValid(frequency)||
-      ![initial,regular,income,eligible,rate].every(Number.isFinite)||Math.min(initial,regular,income,eligible)<0||rate<=-100||rate>200)throw RangeError('Параметры вне диапазона');
+      ![initial,regular,income,rate].every(Number.isFinite)||![0,.13,.15,.18,.20,.22].includes(taxRate)||Math.min(initial,regular,income)<0||rate<=-100||rate>200)throw RangeError('Параметры вне диапазона');
     const weekly=frequency==='weekly',k=weekly?52:12,step=freq[frequency]?k/freq[frequency]:Infinity,
-      iStep=Math.expm1(Math.log1p(rate/100)/k);
+      iStep=Math.pow(1+rate/100,1/k)-1;
     let gross=initial,own=initial,totalContrib=initial,baseFree=initial,baseAnnual=initial,ctrlTaxes=0,
       bank=initial,reinvested=0,received=0,pending=0,claimed=0,ext=0,withheld=0,extraClosed=0,extraPaid=0,
       priorDue=0,yearDeductBasis=initial,ctrlYearGain=0,yearBankGain=0,yearWithheld=0,intraInterest=0;
     const rows=[],months=[],payments=[];let last;
     function snapshot(t,year,month,limit,bankPct,openExtra=0){
       const grossProfit=gross-totalContrib, gi=pos(grossProfit),after=pos(gi-cap),
-        iisTax=extraTax(income,after),iisNet=gross-iisTax,exemption=extraTax(income,gi)-iisTax,
+        iisTax=extraTax(income,after),iisNet=gross-iisTax,
+        exemption=extraTax(income,gi)-iisTax,
         deferred=pos((baseFree-baseAnnual)-ctrlTaxes),
         liability=pos(extraClosed+openExtra-extraPaid),depositNet=bank-liability,
-        economicIIS=iisNet+ext+pending;
+        economicIIS=iisNet+ext+(month===12*years?pending:0);
       return {t,year,month,iisNet,depositNet,own,totalContrib,grossProfit,iisTax,exemption,deferred,
         iisGross:gross,ctrlTaxes,deductReceived:received,deductPending:pending,deductAccrued:claimed,
         externalReceived:ext,reinvested,depositWithheld:withheld,depositExtra:extraClosed+openExtra,
@@ -189,7 +188,7 @@ form{display:grid;gap:14px}.form-grid{display:grid;grid-template-columns:repeat(
     for(let y=0;y<years;y++){
       const year=firstYear+y,bankPct=depositRate(year),limit=allowance(year),
         bStep=Math.expm1(Math.log1p(bankPct/100)/k);
-      yearBankGain=0;yearWithheld=0;ctrlYearGain=0;
+      yearBankGain=0;yearWithheld=0;ctrlYearGain=0;const yearStartControl=baseAnnual;let yearControlDeposits=0;
       let prevMonth=0;
       for(let j=1;j<=k;j++){
         // Use the baseline planner's cumulative round(month*52/12) cutoffs for weekly snapshots.
@@ -197,20 +196,21 @@ form{display:grid;gap:14px}.form-grid{display:grid;grid-template-columns:repeat(
         const m=monthOf(j),endMonth=j===k||monthOf(j+1)!==m;
         if(m===12 && prevMonth!==12 && priorDue>0){bank-=priorDue;extraPaid+=priorDue;priorDue=0;}
         prevMonth=m;
-        const bg=bank*bStep, cg=baseAnnual*iStep;
-        bank+=bg;intraInterest+=bg; gross+=gross*iStep;baseFree+=baseFree*iStep;baseAnnual+=cg;ctrlYearGain+=cg;
+        const bg=bank*bStep;
+        bank+=bg;intraInterest+=bg; gross*=1+iStep;baseFree*=1+iStep;baseAnnual*=1+iStep;
         if(j===1&&pending>0){received+=pending;if(reinvest){gross+=pending;totalContrib+=pending;reinvested+=pending;yearDeductBasis+=pending;}else ext+=pending;pending=0;}
         if(j%step===0&&regular>0){own+=regular;totalContrib+=regular;yearDeductBasis+=regular;
           gross+=regular;baseFree+=regular;baseAnnual+=regular;bank+=regular;
+          yearControlDeposits+=regular;
           if(detailed)payments.push({period:y*k+j,month:y*12+m,year,amount:regular});
         }
         if(endMonth){
           yearBankGain+=intraInterest;intraInterest=0;
           const taxable=pos(yearBankGain-limit),hold=rnd(taxable*.13),inc=hold-yearWithheld;
           bank-=inc;withheld+=inc;yearWithheld=hold;
-          let openExtra=pos(extraTax(income,taxable)-hold);
-          if(j===k){const controlTax=extraTax(income,ctrlYearGain);baseAnnual-=controlTax;ctrlTaxes+=controlTax;
-            pending=deduction(income,eligible,yearDeductBasis);claimed+=pending;yearDeductBasis=0;
+          let openExtra=pos(rnd(tax(income+taxable))-rnd(tax(income))-hold);
+          if(j===k){ctrlYearGain=pos(baseAnnual-yearStartControl-yearControlDeposits);const controlTax=extraTax(income,ctrlYearGain);baseAnnual-=controlTax;ctrlTaxes+=controlTax;
+            pending=deduction(yearDeductBasis,taxRate);claimed+=pending;yearDeductBasis=0;
             extraClosed+=openExtra;priorDue=openExtra;openExtra=0;}
           if(detailed||y===years-1&&j===k){last=snapshot(y+m/12,year,y*12+m,limit,bankPct,openExtra);
             if(detailed){months.push(last);if(j===k)rows.push(last);}}
@@ -221,12 +221,12 @@ form{display:grid;gap:14px}.form-grid{display:grid;grid-template-columns:repeat(
   }
   function solve(p){
     if(!Number.isFinite(p.target)||p.target<0)throw RangeError('Некорректная цель');
-    const meets=n=>simulate({...p,regular:n},false).final.iisNet+1e-7>=p.target;
+    const meets=n=>simulate({...p,regular:n},false).final.iisNet>=p.target;
     if(meets(0))return 0;
     if(p.frequency==='none')return null;
-    let lo=0,hi=Math.max(1,Math.ceil(p.target));
+    let lo=0,hi=Math.max(10000,p.target);
     while(!meets(hi)){if(hi>1e13)return null;hi*=2;}
-    while(lo+1<hi){const mid=lo+Math.floor((hi-lo)/2);if(meets(mid))hi=mid;else lo=mid;}
+    for(let i=0;i<70;i++){const mid=(lo+hi)/2;if(meets(mid))hi=mid;else lo=mid;}
     return hi;
   }
   globalThis.FSModel=Object.freeze({simulate,solve,tax,extraTax,depositRate,allowance,deduction,cap,firstYear});
@@ -611,7 +611,7 @@ form{display:grid;gap:14px}.form-grid{display:grid;grid-template-columns:repeat(
     term=n=>n+' '+word(n,'год','года','лет'),mo=n=>n+' '+word(n,'месяц','месяца','месяцев');
   const profiles={low:['Консервативный','ПИФ, облигации',15],mid:['Рациональный','Облигации + акции',25],high:['Агрессивный','Акции, структурные продукты',45]};
   const frequencies={none:'без пополнений',weekly:'каждую неделю',monthly:'каждый месяц',quarterly:'раз в квартал',semiannual:'раз в полгода',yearly:'раз в год'};
-  const idsMoney=['initial','regular','target','exactIncome','eligible'],maxMoney=1000000000;
+  const idsMoney=['initial','regular','target','exactIncome'],maxMoney=1000000000;
   const defaults={sum:{initial:'500 000',regular:'10 000',frequency:'monthly'},goal:{initial:'0',regular:'10 000',frequency:'monthly'}};
   let mode='sum',screen='start',profile='low',saves={},current=null,page=0,repaint=0;
   const text=(id,val)=>{$(id).textContent=val},show=(id,yes)=>{$(id).hidden=!yes};
@@ -631,7 +631,7 @@ form{display:grid;gap:14px}.form-grid{display:grid;grid-template-columns:repeat(
   }
   function toggles(){show('goalKindField',mode==='goal');show('targetField',mode==='goal');show('nameField',mode==='goal'&&$('goalKind').value==='Своя цель');
     show('regularField',mode==='sum'&&$('frequency').value!=='none');show('exactField',$('incomeChoice').value==='custom');
-    show('eligibleField',$('eligibleChoice').value==='part');show('rateField',$('rateChoice').value==='custom');
+    show('rateField',$('rateChoice').value==='custom');
     text('riskHelp',$('rateChoice').value==='custom'?'Включён свой сценарий из допущений. Чтобы вернуться к ставке профиля, выберите профиль.':'Сценарная доходность в год, не обещание. Возможен убыток.');
     text('termLabel',term(+$('term').value));$('term').setAttribute('aria-valuetext',term(+$('term').value));
   }
@@ -642,12 +642,10 @@ form{display:grid;gap:14px}.form-grid{display:grid;grid-template-columns:repeat(
     target=mode==='goal'?val('target'):0;
     if(mode==='goal'&&target===0)bad('target','Сумма цели должна быть больше нуля.');if(mode==='sum'&&initial===0&&regular===0)bad(frequency==='none'?'initial':'regular','Чтобы начать расчёт, укажите стартовую сумму или регулярный взнос.');
     const income=$('incomeChoice').value==='custom'?val('exactIncome'):Number($('incomeChoice').value);
-    const eligibleIncome=$('eligibleChoice').value==='all'?income:$('eligibleChoice').value==='none'?0:val('eligible');
-    if(eligibleIncome>income)bad('eligible','Подходящая база не может быть больше прочего дохода за год.');
     const custom=$('rateChoice').value==='custom',rs=$('customRate').value.trim().replace(',','.').replace('−','-'),r=custom?Number(rs):profiles[profile][2];
     if(custom&&(!/^[+-]?(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(rs)||!Number.isFinite(r)||r< -90||r>100))bad('customRate','Укажите годовую ставку от −90 до 100%, не более двух знаков после запятой.');
     let goal='';if(mode==='goal'){goal=$('goalKind').value==='Своя цель'?$('goalName').value.trim():$('goalKind').value;if(!goal)bad('goalName','Введите название цели или выберите готовый вариант.');}
-    return {years:Number($('term').value),initial,regular,frequency,rate:r,custom,income,eligibleIncome,reinvest:$('reinvest').value==='yes',target,goal,profile,mode};
+    return {years:Number($('term').value),initial,regular,frequency,rate:r,custom,income,taxRate:Number($('taxRate').value),reinvest:$('reinvest').value==='yes',target,goal,profile,mode};
   }
   function calc(input){const p={...input};if(p.mode==='goal'){p.regular=FSModel.solve(p);if(p.regular===null)bad('target','С такими параметрами цель не достигается. Измените срок или параметры пополнений.');}return {p,sim:FSModel.simulate(p)};}
   function showError(err,focus){const id=err.field||'initial',msg=err.msg||'Не удалось рассчитать план. Проверьте параметры.';
@@ -656,7 +654,7 @@ form{display:grid;gap:14px}.form-grid{display:grid;grid-template-columns:repeat(
     if(screen==='result'){current=null;show('display',false);show('invalidResult',true);}
   }
   function syncProgress(result){for(const [id,sel] of [['s1',!result],['s2',result]]){if(sel)$(id).setAttribute('aria-current','step');else $(id).removeAttribute('aria-current');}}
-  function toResult(){if(screen==='result')return;screen='result';$('editHome').append($('planForm'));$('editor').open=false;
+  function toResult(){if(screen==='result')return;screen='result';$('editHome').append($('planForm'));$('editor').open=true;
     syncProgress(true);show('start',false);show('result',true);text('submit','Готово');window.scrollTo(0,0);$('resultTitle').focus({preventScroll:true});}
   function toStart(){cancelAnimationFrame(repaint);screen='start';$('formHome').append($('planForm'));syncProgress(false);show('result',false);show('start',true);
     text('submit',mode==='sum'?'Показать результат':'Рассчитать взнос');window.scrollTo(0,0);$('startTitle').focus({preventScroll:true});}
@@ -705,7 +703,7 @@ form{display:grid;gap:14px}.form-grid{display:grid;grid-template-columns:repeat(
     $('prev').disabled=page===0;$('next').disabled=page>=total-1;text('pageN',a.length?(page+1)+' / '+total:'—');
   }
   function workbook(p,sim){const f=sim.final,x=v=>Math.round(v*100)/100;
-    const summary=[['План ИИС-3 / FS','Параметр или результат'],['Сценарий',p.mode==='goal'?'От цели':'От суммы'],['Цель',p.goal||'—'],['Целевая сумма',p.target],['Срок, лет',p.years],['Стартовая сумма',p.initial],['Частота',frequencies[p.frequency]],['Разовый взнос',p.regular],['Доходность ИИС',rate(p.rate)],['Прочая годовая база НДФЛ',p.income],['Подходящая часть базы',p.eligibleIncome],['Возврат',p.reinvest?'На ИИС':'На банковский счёт'],['ИИС после налога',x(f.iisNet)],['Вклад после налога',x(f.depositNet)],['Внешние полученные возвраты',f.externalReceived],['Возврат после горизонта',f.deductPending],['Экономический итог ИИС',x(f.economicIIS)],['Разница со вкладом',x(f.delta)],['Получено вычетов за срок',f.deductReceived],['Удержано банком',f.depositWithheld],['Доплата ФНС за срок',f.depositExtra],['Ещё к уплате',f.depositLiability],['Экономия на инвестиционном НДФЛ',f.exemption],['Доход на отложенном налоге',x(f.deferred)],['Модель','Снимок сценария, не обещание доходности. Собственные взносы одинаковы. Последний возврат не включён в ИИС.']];
+    const summary=[['План ИИС-3 / FS','Параметр или результат'],['Сценарий',p.mode==='goal'?'От цели':'От суммы'],['Цель',p.goal||'—'],['Целевая сумма',p.target],['Срок, лет',p.years],['Стартовая сумма',p.initial],['Частота',frequencies[p.frequency]],['Разовый взнос',p.regular],['Доходность ИИС',rate(p.rate)],['Прочая годовая база НДФЛ',p.income],['Ставка для вычета на взнос',p.taxRate],['Возврат',p.reinvest?'На ИИС':'На банковский счёт'],['ИИС после налога',x(f.iisNet)],['Вклад после налога',x(f.depositNet)],['Внешние полученные возвраты',f.externalReceived],['Возврат после горизонта',f.deductPending],['Экономический итог ИИС',x(f.economicIIS)],['Разница со вкладом',x(f.delta)],['Получено вычетов за срок',f.deductReceived],['Удержано банком',f.depositWithheld],['Доплата ФНС за срок',f.depositExtra],['Ещё к уплате',f.depositLiability],['Экономия на инвестиционном НДФЛ',f.exemption],['Доход на отложенном налоге',x(f.deferred)],['Модель','Снимок сценария, не обещание доходности. Собственные взносы одинаковы. Последний возврат не включён в ИИС.']];
     const hdr=['Период','Свои взносы всего','Внесено на ИИС всего','ИИС после налога','Вклад после налога','Получено вычетов','Возврат вне горизонта / ожидается','Реинвестировано','Внешние полученные','НДФЛ ИИС (резерв)','Экономия на НДФЛ ИИС','Доход от отсрочки','Банк удержал всего','Доплата ФНС за срок','Ещё к уплате ФНС','Экономический итог ИИС','Разница со вкладом','Ставка вклада','Лимит процентов, ₽ за год'];
     const line=(r,t)=>[t,r.own,r.totalContrib,x(r.iisNet),x(r.depositNet),r.deductReceived,r.deductPending,r.reinvested,r.externalReceived,r.iisTax,r.exemption,x(r.deferred),r.depositWithheld,r.depositExtra,r.depositLiability,x(r.economicIIS),x(r.delta),r.bankRate/100,r.bankAllowance];
     const format={widths:[16,...Array(18).fill(22)],moneyCols:[...Array(16)].map((_,i)=>i+1).concat(18),percentCols:[17]};
@@ -714,7 +712,7 @@ form{display:grid;gap:14px}.form-grid{display:grid;grid-template-columns:repeat(
       {name:'По месяцам',...format,rows:[hdr,line(sim.rows[0],'Старт'),...sim.months.map(r=>line(r,'Месяц '+r.month))]},
       {name:'Свои взносы',widths:[25,15,20,24],moneyCols:[3],rows:payments}];
   }
-  $('modeSum').addEventListener('click',()=>modeSelect('sum'));$('modeGoal').addEventListener('click',()=>modeSelect('goal'));
+  $('modeSum').addEventListener('click',()=>{modeSelect('sum');refresh(true)});$('modeGoal').addEventListener('click',()=>{modeSelect('goal');refresh(true)});
   $('riskOptions').addEventListener('click',e=>{const b=e.target.closest('button[data-profile]');if(!b)return;$('rateChoice').value='profile';setProfile(b.dataset.profile);$('risk').open=false;$('risk').querySelector('summary').focus();changed();});
   $('risk').addEventListener('keydown',e=>{if(e.key==='Escape'){$('risk').open=false;$('risk').querySelector('summary').focus();}});
   $('planForm').addEventListener('input',changed);$('planForm').addEventListener('change',changed);
