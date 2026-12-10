@@ -448,6 +448,13 @@ button{border:0}
   #goalProgressWrap .exact-planner-showcase + .optimization{margin-top:24px!important;}
 }
 </style>
+<!-- Yandex.Metrika: FS planner only -->
+<script>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return;}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=115000522','ym');
+ym(115000522,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115000522" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<!-- /Yandex.Metrika -->
 </head>
 <body>
 <div class="app">
@@ -2276,4 +2283,58 @@ window.addEventListener('DOMContentLoaded',()=>{
   }
   if(!state.mode)selectModePreview('capital');fsSyncFields();
 });
+</script>
+
+<script>/* Dedicated FS analytics; no calls to the original planner counter. */
+(() => {
+  const ID=115000522, once=new Set();
+  const num=v=>{const n=Number(v);return Number.isFinite(n)?Math.round(n*100)/100:0};
+  const mode=()=>state.mode==='goal'?'goal':'capital';
+  function data(extra={}){
+    const c=state.calc||{},r=state.result||{};
+    return {variant:'fs',mode:mode(),goal_name:state.goal||'',
+      initial_amount:num(c.initial??moneyValue(mode()==='goal'?'goalInitial':'capitalAmount')),
+      target_amount:num(c.target??moneyValue('targetAmount')),
+      regular_amount:num(c.regular??moneyValue('regularAmount')),
+      years:num(c.years??document.getElementById('years')?.value),
+      frequency:c.frequency||state.frequency,return_rate:num(c.rate??state.returnRate),
+      risk_profile:state.returnName||'',tax_rate:num((c.taxRate??Number(document.getElementById('taxRate')?.value||0))*100),
+      reinvest_deduction:!!state.reinvestDeduction,iis_net:num(r.iisNet),
+      total_contrib:num(r.totalContrib),deduction:num(r.deduction),
+      income_exemption:num(r.avoidedAtEnd),deferred_tax_effect:num(r.deferred),...extra};
+  }
+  function send(name,extra){try{window.ym?.(ID,'reachGoal',name,data(extra))}catch(e){console.warn('FS Metrika:',e)}}
+  function first(name,extra){const key=mode()+':'+name;if(once.has(key))return;once.add(key);send(name,extra)}
+  function start(){first('fs_'+mode()+'_start')}
+  const fields={capitalAmount:'amount',targetAmount:'target',goalInitial:'initial',years:'term',
+    fsFrequency:'frequency',regularAmount:'regular',fsRiskSummary:'risk',customReturn:'risk',taxRate:'tax',fsGoal:'goal_type'};
+  window.addEventListener('DOMContentLoaded',()=>{
+    document.getElementById('modeTabCapital')?.addEventListener('click',()=>first('fs_capital_start'));
+    document.getElementById('modeTabGoal')?.addEventListener('click',()=>first('fs_goal_start'));
+    const config=document.getElementById('fs-config');
+    config?.addEventListener('change',e=>{
+      const field=fields[e.target.id];if(!field)return;
+      start();first('fs_plan_engaged');send('fs_field_changed',{field});
+    });
+    config?.addEventListener('click',e=>{
+      if(e.target.closest('#fsRiskSummary, #returnChoices .choice')){
+        start();first('fs_plan_engaged');send('fs_field_changed',{field:'risk'});
+      }
+    });
+    config?.addEventListener('focusin',e=>{if(fields[e.target.id]){start();first('fs_plan_engaged')} });
+    document.getElementById('fs-action')?.addEventListener('click',()=>{
+      start();send('fs_calculate_click');
+      if(state.step==='result'&&state.result)send('fs_'+mode()+'_result');
+      else send('fs_validation_error');
+    });
+    document.getElementById('fs-output')?.addEventListener('click',e=>{
+      if(e.target.closest('.deduction-switch button'))queueMicrotask(()=>send('fs_deduction_mode_changed'));
+      if(e.target.closest('.fs-result-detail'))send('fs_detail_open');
+      if(e.target.closest('.comparison-chart details summary'))send('fs_method_open');
+      if(e.target.closest('.result-param'))send('fs_parameter_edit');
+    });
+    for(const [id,action] of [['openIisBtn','open'],['topUpBtn','topup']])
+      document.getElementById(id)?.addEventListener('click',()=>send('fs_'+action+'_iis_click',{action}));
+  });
+})();
 </script>
