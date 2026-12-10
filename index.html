@@ -2009,14 +2009,13 @@ updateTermOptions();
 </style>
 
 <style>/* FS layout: original visual language, original field IDs and handlers. */
-#fs-config{display:grid;gap:12px;margin:0 0 24px}
-#fs-config h2{font-size:27px}
+#fs-config{display:grid;gap:12px;margin:28px 0 8px;text-align:left}
+#fs-config h2{font-size:27px;margin:0}
 #fs-config .fs-intro{font-size:14px;color:var(--muted);line-height:1.45;margin:0 0 4px}
 .fs-panel{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
-.fs-panel>summary{list-style:none;padding:17px 19px;font-weight:850;font-size:17px;cursor:pointer;background:var(--blue-pale);display:flex;justify-content:space-between;align-items:center;gap:14px}
+#fs-config>.fs-panel>summary{list-style:none;padding:17px 19px;font-weight:850;font-size:17px;cursor:default;background:var(--blue-pale);display:flex;justify-content:space-between;align-items:center;gap:14px}
 .fs-panel>summary::-webkit-details-marker{display:none}
-.fs-panel>summary:after{content:'⌄';color:var(--blue);font-size:21px}
-.fs-panel[open]>summary:after{transform:rotate(180deg)}
+#fs-config>.fs-panel>summary:after{content:none}
 .fs-panel>.step{display:block!important;animation:none!important;padding:17px 19px 2px}
 #fs-config .step>.eyebrow,#fs-config .step>h2,#fs-config .step>.nav{display:none!important}
 #fs-config .step>.lead{font-size:14px;margin:0;color:var(--muted)}
@@ -2036,23 +2035,31 @@ updateTermOptions();
 #fs-config .fs-risk-pick button.selected{border-color:var(--blue);background:var(--blue-pale)}
 #fs-config .fs-risk-pick small{display:block;font-size:12px;color:var(--muted)}
 #fs-config .fs-risk-pick b{color:var(--blue);font-size:18px}
+#fsRisk{margin:0 0 8px;border-color:var(--line);border-radius:13px}
+#fsRisk>summary{list-style:none;padding:12px 14px;cursor:pointer;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#fsRisk>summary:after{content:'⌄';color:var(--blue);font-size:20px;flex:0 0 auto}
+#fsRisk[open]>summary:after{transform:rotate(180deg)}
+#fsRisk>summary span{display:block;min-width:0;line-height:1.25}
+#fsRisk>summary small{display:block;margin-top:3px;color:var(--muted);font-size:12px;font-weight:600;white-space:normal}
+#fsRisk>summary b{margin-left:auto;color:var(--blue);font-size:18px}
 #fs-config .range-top{gap:12px}
 #fs-action{width:100%;margin-top:5px}
 .fs-output-hidden{display:none!important}
-.fs-tax-alert{margin:12px 0;padding:13px 15px;border:1px solid #e8c879;border-radius:15px;background:#fff8e6;color:#80520a;font-weight:800;font-size:14px;line-height:1.45}
+.fs-benefit-list{display:grid;gap:0;margin-top:12px;border:1px solid rgba(255,255,255,.3);border-radius:16px;overflow:hidden}
+.fs-benefit-row{width:100%;min-height:54px;padding:12px 14px;border:0;border-bottom:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:inherit;display:flex;align-items:center;justify-content:space-between;gap:18px;text-align:left;font:inherit}
+.fs-benefit-row:last-child{border-bottom:0}.fs-benefit-row span{min-width:0;line-height:1.3}.fs-benefit-row b{flex:0 0 auto;text-align:right;font-size:17px;white-space:nowrap}.fs-benefit-row small{display:block;margin-top:3px;color:inherit;opacity:.72;font-size:11px}
+button.fs-benefit-row{cursor:pointer}.fs-benefit-main{background:rgba(255,255,255,.17)}.fs-benefit-main b{font-size:20px}.fs-benefit-positive b{color:#d8ffe9}.fs-benefit-tax{background:#fff4d8;color:#704b00}.fs-benefit-tax b{color:#9b5200}.fs-benefit-muted{background:rgba(0,0,0,.06)}
+.fs-benefit-note{margin:12px 0 0;padding:12px 14px;border-radius:13px;background:rgba(255,255,255,.11);font-size:12px;line-height:1.45}
 .fs-line{width:100%;height:auto;display:block;overflow:visible}
 .fs-line text{font:12px Inter,system-ui,sans-serif;fill:var(--muted)}
-.fs-chart-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--muted)}
+.fs-chart-scroll{width:100%;overflow-x:auto;overflow-y:hidden;padding:0 0 5px;overscroll-behavior-inline:contain}
+.fs-chart-legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px;font-size:13px;font-weight:700;color:var(--muted)}
 .fs-chart-legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}
-.fs-chart-table{width:100%;border-collapse:collapse;font-size:12px}
-.fs-chart-table th,.fs-chart-table td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}
-.fs-chart-table th:first-child,.fs-chart-table td:first-child{text-align:left}
-.fs-final-label{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 0;font-weight:800;font-size:13px;color:var(--ink)}
-.fs-hidden-bars{margin-top:15px}
-.fs-hidden-bars summary{cursor:pointer;font-size:13px;color:var(--blue);font-weight:750}
+.fs-legend-note{font-size:11px;font-weight:600}.fs-grid{stroke:#e3e8f0;stroke-width:1}.fs-axis{stroke:#9aabc0;stroke-width:1}.fs-axis-title{font-weight:750}.fs-iis-line,.fs-deposit-line{fill:none;stroke-width:3}.fs-iis-line{stroke:#2f63df}.fs-deposit-line{stroke:#159a67}.fs-iis-point{fill:#fff;stroke:#2f63df;stroke-width:3}.fs-deposit-point{fill:#fff;stroke:#159a67;stroke-width:3}.fs-event text{font-size:9px;font-weight:650}.fs-deduction-dot{fill:#2f63df}.fs-tax-dot{fill:#c77a16}.fs-end-label text{font-size:12px;font-weight:850}.fs-end-label line{stroke-width:1.5}.fs-end-label-iis text{fill:#2f63df}.fs-end-label-iis line{stroke:#2f63df}.fs-end-label-deposit text{fill:#159a67}.fs-end-label-deposit line{stroke:#159a67}
 #fs-output .comparison-chart .chart-box{height:auto!important}
 #fs-output .comparison-chart .market-method{margin-top:14px}
-@media(max-width:600px){#fs-config{gap:9px}.fs-panel>summary{padding:14px 15px}.fs-panel>.step{padding:14px 15px 2px}.fs-line text{font-size:10px}.fs-chart-table{font-size:10px}.fs-chart-table th,.fs-chart-table td{padding:6px 2px}}
+@media(min-width:900px){#fs-config{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#fs-config>h2,#fs-config>.fs-intro,#fs-config>#fs-action{grid-column:1/-1}}
+@media(max-width:600px){#fs-config{gap:9px;margin-top:22px}#fs-config>.fs-panel>summary{padding:14px 15px}.fs-panel>.step{padding:14px 15px 2px}.fs-line text{font-size:10px}.fs-benefit-row{padding:11px 12px;gap:10px}.fs-benefit-row b{font-size:15px}.fs-benefit-main b{font-size:17px}}
 </style>
 <script>/* FS-only presentation layer over the unmodified pre-analytics planner functions.
    Only the investment-tax scale was replaced in the build step. */
@@ -2074,24 +2081,43 @@ function fsDeposit(input,years=input.years){
   }
   return {value,tax:taxTotal,interest:annualInterest,rate:fsDepositRate(Math.floor(Math.max(0,n-1)/k))};
 }
-function fsChartData(input){return Array.from({length:input.years+1},(_,y)=>{
-  if(y===0)return {year:0,iis:input.initial,deposit:input.initial,deduction:0,bankTax:0};
-  const s=simulate({...input,years:y,settleFinalDeduction:false}),d=fsDeposit(input,y);
-  return {year:y,iis:s.iisNet,deposit:d.value,deduction:s.deduction,bankTax:d.tax};
-})}
+function fsChartData(input){
+  const rows=Array.from({length:input.years+1},(_,year)=>{
+    if(year===0)return {year:0,iis:input.initial,deposit:input.initial,deduction:0,bankTax:0};
+    const s=simulate({...input,years:year,settleFinalDeduction:false}),d=fsDeposit(input,year);
+    return {year,iis:s.iisNet,deposit:d.value,deduction:s.deduction,bankTax:d.tax};
+  });
+  return rows.map((row,index)=>({...row,
+    deductionYear:Math.max(0,row.deduction-(rows[index-1]?.deduction||0)),
+    bankTaxYear:Math.max(0,row.bankTax-(rows[index-1]?.bankTax||0))
+  }));
+}
+function fsShort(value){
+  const amount=Math.abs(value);
+  if(amount>=1e6)return `${(value/1e6).toLocaleString('ru-RU',{maximumFractionDigits:1})} млн`;
+  if(amount>=1e3)return `${Math.round(value/1e3).toLocaleString('ru-RU')} тыс.`;
+  return `${Math.round(value).toLocaleString('ru-RU')} ₽`;
+}
 function fsPlot(data){
-  const maximum=Math.max(1,...data.flatMap(r=>[r.iis,r.deposit])),W=680,L=64,R=90,T=32,row=37,H=T+row*(data.length-1)+32,
-    x=v=>L+(W-L-R)*v/maximum,y=i=>T+i*row;
-  const poly=key=>data.map((r,i)=>`${x(r[key]).toFixed(1)},${y(i)}`).join(' ');
-  const h=Array.from({length:5},(_,i)=>{const xx=L+(W-L-R)*i/4;return `<line x1="${xx}" y1="${T}" x2="${xx}" y2="${H-22}" stroke="#e3e8f0"/><text x="${xx}" y="${H-4}" text-anchor="middle">${Math.round(maximum*i/4/1e6)} млн</text>`}).join('');
-  const ticks=data.map((r,i)=>`<text x="${L-10}" y="${y(i)+4}" text-anchor="end">${r.year?`${r.year} г.`:'Старт'}</text>`).join('');
-  const last=data.at(-1),endY=y(data.length-1);
-  return `<div class="fs-chart-legend"><span><i style="background:#2f63df"></i>ИИС-3</span><span><i style="background:#159a67"></i>Вклад</span></div><svg class="fs-line" viewBox="0 0 ${W} ${H}" role="img" aria-label="Стоимость ИИС и вклада по годам; по вертикали срок">${h}${ticks}<polyline points="${poly('iis')}" fill="none" stroke="#2f63df" stroke-width="3"/><polyline points="${poly('deposit')}" fill="none" stroke="#159a67" stroke-width="3"/>${data.map((r,i)=>`<circle cx="${x(r.iis)}" cy="${y(i)}" r="3" fill="#2f63df"><title>Год ${r.year}. ИИС ${fmt(r.iis)}. Вычет учтён с начала плана ${fmt(r.deduction)}.</title></circle><circle cx="${x(r.deposit)}" cy="${y(i)}" r="3" fill="#159a67"><title>Год ${r.year}. Вклад ${fmt(r.deposit)}. Налог удержан с начала плана ${fmt(r.bankTax)}.</title></circle>`).join('')}</svg><p class="fs-final-label">Итог: ИИС ${fmt(last.iis)} · вклад ${fmt(last.deposit)}</p><details class="fs-hidden-bars"><summary>Показать столбцы</summary><div style="display:grid;gap:8px;margin:12px 0"><div style="height:24px;width:${100*last.iis/maximum}%;background:#2f63df;border-radius:8px"></div><b>ИИС ${fmt(last.iis)}</b><div style="height:24px;width:${100*last.deposit/maximum}%;background:#159a67;border-radius:8px"></div><b>Вклад ${fmt(last.deposit)}</b></div></details><details class="fs-hidden-bars"><summary>Таблица по годам: вычет и налог</summary><div style="overflow-x:auto"><table class="fs-chart-table"><thead><tr><th>Год</th><th>ИИС</th><th>Вклад</th><th>Вычет учтён, накоплено</th><th>Налог вклада, накоплено</th></tr></thead><tbody>${data.map(r=>`<tr><td>${r.year||'Старт'}</td><td>${fmt(r.iis)}</td><td>${fmt(r.deposit)}</td><td>${fmt(r.deduction)}</td><td>${fmt(r.bankTax)}</td></tr>`).join('')}</tbody></table></div></details>`;
+  const maximum=Math.max(1,...data.flatMap(row=>[row.iis,row.deposit])),years=Math.max(1,data.length-1),
+    L=74,R=178,T=32,H=462,B=112,plotBottom=H-B,W=Math.max(720,L+R+years*92),
+    x=index=>L+(W-L-R)*index/years,y=value=>T+(plotBottom-T)*(1-value/maximum),
+    poly=key=>data.map((row,index)=>`${x(index).toFixed(1)},${y(row[key]).toFixed(1)}`).join(' ');
+  const grid=Array.from({length:5},(_,index)=>{
+    const value=maximum*index/4,yy=y(value);
+    return `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" class="fs-grid"/><text x="${L-12}" y="${yy+4}" text-anchor="end">${fsShort(value)}</text>`;
+  }).join('');
+  const yearTicks=data.map((row,index)=>`<line x1="${x(index)}" y1="${plotBottom}" x2="${x(index)}" y2="${plotBottom+5}" class="fs-axis"/><text x="${x(index)}" y="${plotBottom+22}" text-anchor="middle">${row.year?`${row.year} г.`:'Старт'}</text>`).join('');
+  const events=data.map((row,index)=>index===0?'':`<g class="fs-event" transform="translate(${x(index)} 0)">${row.deductionYear>0?`<circle cx="0" cy="${plotBottom+43}" r="4" class="fs-deduction-dot"/><text x="0" y="${plotBottom+58}" text-anchor="middle">+${fsShort(row.deductionYear)} вычет</text>`:''}${row.bankTaxYear>0?`<path d="M-4 ${plotBottom+72} L0 ${plotBottom+68} L4 ${plotBottom+72} L0 ${plotBottom+76} Z" class="fs-tax-dot"/><text x="0" y="${plotBottom+92}" text-anchor="middle">−${fsShort(row.bankTaxYear)} налог</text>`:''}</g>`).join('');
+  const points=data.map((row,index)=>`<circle cx="${x(index)}" cy="${y(row.iis)}" r="4" class="fs-iis-point"><title>${row.year?`Год ${row.year}`:'Старт'}: ИИС ${fmt(row.iis)}; вычет за год ${fmt(row.deductionYear)}</title></circle><circle cx="${x(index)}" cy="${y(row.deposit)}" r="4" class="fs-deposit-point"><title>${row.year?`Год ${row.year}`:'Старт'}: вклад ${fmt(row.deposit)}; налог за год ${fmt(row.bankTaxYear)}</title></circle>`).join('');
+  const last=data.at(-1),lastX=x(data.length-1),iisY=y(last.iis),depositY=y(last.deposit),near=Math.abs(iisY-depositY)<34,
+    iisLabelY=near?iisY-13:iisY,depositLabelY=near?depositY+18:depositY;
+  return `<div class="fs-chart-legend"><span><i style="background:#2f63df"></i>ИИС-3</span><span><i style="background:#159a67"></i>Вклад</span><span class="fs-legend-note">● вычет за год</span><span class="fs-legend-note">◆ налог по вкладу за год</span></div><div class="fs-chart-scroll"><svg class="fs-line" viewBox="0 0 ${W} ${H}" style="min-width:${W}px" role="img" aria-label="Рост ИИС и вклада по годам; годы по горизонтали, сумма по вертикали">${grid}<line x1="${L}" y1="${plotBottom}" x2="${W-R}" y2="${plotBottom}" class="fs-axis"/>${yearTicks}<text class="fs-axis-title" transform="translate(18 ${T+(plotBottom-T)/2}) rotate(-90)" text-anchor="middle">Сумма</text><polyline points="${poly('iis')}" class="fs-iis-line"/><polyline points="${poly('deposit')}" class="fs-deposit-line"/>${points}${events}<g class="fs-end-label fs-end-label-iis"><line x1="${lastX+5}" y1="${iisY}" x2="${lastX+15}" y2="${iisLabelY}"/><text x="${lastX+20}" y="${iisLabelY+4}">ИИС ${fmt(last.iis)}</text></g><g class="fs-end-label fs-end-label-deposit"><line x1="${lastX+5}" y1="${depositY}" x2="${lastX+15}" y2="${depositLabelY}"/><text x="${lastX+20}" y="${depositLabelY+4}">Вклад ${fmt(last.deposit)}</text></g></svg></div>`;
 }
 drawCharts=function(){
   destroyCharts();const i=state.calc;if(!i)return;
   const chart=$('combinedChart'),box=chart.parentElement;box.innerHTML=fsPlot(fsChartData(i))+'<canvas id="combinedChart" hidden></canvas>';
-  document.querySelector('.comparison-chart .chart-sub').textContent='По вертикали — срок, по горизонтали — итоговая стоимость. На точках: учтённый вычет и налог с процентов вклада нарастающим итогом.';
+  document.querySelector('.comparison-chart .chart-sub').textContent='По горизонтали — срок, по вертикали — сумма. Под годами показаны полученный вычет и удержанный налог по вкладу за соответствующий год.';
   document.querySelector('.market-method-body').innerHTML=`<p>Для рублёвого вклада берём середины диапазонов прогноза средней ключевой ставки Банка России: 2027 — 13%, 2028 — 9,5%, 2029 — 8%. Это сценарный ориентир, а не ставка, гарантированная банком.</p><p>После 2029 года продолжаем линейный тренд −2,5 процентного пункта в год, ограничивая отрицательные значения нулём. Ставка относится к каждому году отдельно; прогноз Банка России заканчивается 2029 годом. Собственные пополнения и их момент совпадают с ИИС.</p><p>Налог начисляем на проценты сверх модельного годового лимита: 1 млн ₽ × наибольшая ключевая ставка на первое число месяца предыдущего года. За 2027 год — 16%; далее будущие месячные максимумы неизвестны, поэтому используется предыдущая модельная ставка. Налог условно изымается по завершении года и снижает следующий доход. Другие облагаемые доходы человека не введены в планер и не учтены в совокупной прогрессивной базе: реальный налог может быть выше.</p><p><a href="https://www.cbr.ru/StaticHtml/File/17579/20261112.pdf" target="_blank" rel="noopener">Прогноз Банка России от 23.10.2026 ↗</a></p>`;
   document.querySelector('.alternative-note')?.remove();
 };
@@ -2099,21 +2125,24 @@ const fsOriginalRender=renderResult;
 renderResult=function(){
   fsOriginalRender();
   const i=state.calc,r=state.result,d=fsDeposit(i),diff=r.iisNet-d.value;
-  const row=$('compareList'),broker=row.querySelector('.benefit-summary-broker');
-  if(broker){broker.querySelector('span').textContent='По сравнению с вкладом с теми же собственными взносами';broker.querySelector('b').textContent=fmt(d.value)}
-  const primary=row.querySelector('.benefit-sales-primary');
-  if(primary){primary.querySelector('span').textContent='Разница с вкладом';primary.querySelector('b').textContent=(diff>=0?'+':'−')+fmt(Math.abs(diff))}
-  const metrics=row.querySelectorAll('.benefit-sales-metric');
-  if(metrics[0]){metrics[0].querySelector('span').textContent='Разница в результате';metrics[0].querySelector('b').textContent=pct(d.value?diff/d.value*100:0)}
-  if(metrics[1]&&state.mode==='goal'){
+  const row=$('compareList');let termSaving='';
+  if(state.mode==='goal'){
     const limit=180,hit=key=>{for(let m=1;m<=limit;m++){if(key==='iis'&&simulate({...i,years:m/12}).iisNet>=i.target)return m;if(key==='deposit'&&fsDeposit(i,m/12).value>=i.target)return m}return null};
-    const a=hit('iis'),b=hit('deposit');metrics[1].querySelector('span').textContent='Экономия по сроку против вклада';metrics[1].querySelector('b').textContent=b===null?'Вклад не достиг цели':a!==null?formatMonths(Math.max(0,b-a)):'—';
+    const a=hit('iis'),b=hit('deposit');termSaving=b===null?'Вклад не достиг цели':a!==null?formatMonths(Math.max(0,b-a)):'—';
   }
-  if(!row.querySelector('.fs-tax-alert')){const notice=document.createElement('p');notice.className='fs-tax-alert';row.append(notice)}
-  row.querySelector('.fs-tax-alert').textContent=`По вкладу удержан налог с процентов: ${fmt(d.tax)}. Он уже вычтен из результата вклада.`;
-  if(r.externalDeduction>0){
-    row.querySelector('.fs-tax-alert').textContent+=` Вычет ${fmt(r.externalDeduction)}, получаемый на банковский счёт, показан отдельно и не добавлен к сумме ИИС.`;
-  }
+  const sign=diff>=0?'+':'−',earned=Math.max(0,r.iisNet-r.totalContrib);
+  row.innerHTML=`<div class="benefit-summary-title benefit-summary-title-centered">Итоговая выгода ИИС</div><div class="fs-benefit-list">
+    <div class="fs-benefit-row fs-benefit-main"><span>Итог на ИИС-3</span><b>${fmt(r.iisNet)}</b></div>
+    <div class="fs-benefit-row"><span>Итог на вкладе после налога</span><b>${fmt(d.value)}</b></div>
+    <div class="fs-benefit-row fs-benefit-positive"><span>Преимущество ИИС перед вкладом</span><b>${sign}${fmt(Math.abs(diff))}</b></div>
+    ${state.mode==='goal'?`<div class="fs-benefit-row"><span>Экономия по сроку против вклада</span><b>${termSaving}</b></div>`:''}
+    <div class="fs-benefit-row fs-benefit-tax"><span>Удержано налога по вкладу за весь срок<small>Сумма уже вычтена из итога вклада</small></span><b>−${fmt(d.tax)}</b></div>
+    <button type="button" class="fs-benefit-row" onclick="openInfo('deduction')"><span>Вычет на взнос<small>Подробнее ›</small></span><b>+${fmt(r.deductionBenefit)}</b></button>
+    <button type="button" class="fs-benefit-row" onclick="openInfo('incomeExemption')"><span>Освобождение инвестиционного дохода<small>Подробнее ›</small></span><b>+${fmt(r.avoidedAtEnd)}</b></button>
+    <button type="button" class="fs-benefit-row" onclick="openInfo('deferred')"><span>Доход от отложенного налога<small>Подробнее ›</small></span><b>+${fmt(r.deferred)}</b></button>
+    <div class="fs-benefit-row fs-benefit-muted"><span>Внесено за весь срок</span><b>${fmt(r.totalContrib)}</b></div>
+    <div class="fs-benefit-row fs-benefit-muted"><span>Инвестиционный результат</span><b>${fmt(earned)}</b></div>
+  </div>${r.externalDeduction>0?`<p class="fs-benefit-note">Вычет ${fmt(r.externalDeduction)}, получаемый на банковский счёт, показан отдельно и не добавлен к сумме ИИС.</p>`:''}`;
   const mock=$('goalProgressWrap').querySelector('.planner-showcase');if(mock)mock.remove();
   for(const slider of document.querySelectorAll('#capitalOptimizationYearsSlider,#optimizationYearsSlider'))slider.max=slider.id==='optimizationYearsSlider'?180:15;
   const opt=$('goalProgressWrap').querySelector('.optimization p');if(opt&&state.mode==='goal')opt.textContent='Выберите срок до 15 лет — покажем необходимое пополнение для той же цели.';
@@ -2125,13 +2154,6 @@ renderResult=function(){
     select.value=String(frequencyIndex(i.frequency));select.addEventListener('change',()=>changeGoalFrequency(select.value));
     frequencySlider.replaceWith(select);
   }
-  const deductionSwitch=$('resultPill').querySelector('.deduction-switch');
-  if(deductionSwitch){
-    const select=document.createElement('select');select.className='fs-pick';select.setAttribute('aria-label','Как получать вычет');
-    select.innerHTML='<option value="account">Получать на банковский счёт</option><option value="reinvest">Реинвестировать на ИИС</option>';
-    select.value=state.reinvestDeduction?'reinvest':'account';select.addEventListener('change',()=>setDeductionMode(select.value==='reinvest'));
-    deductionSwitch.replaceWith(select);
-  }
   if($('fs-output'))$('fs-output').classList.remove('fs-output-hidden');
 };
 previewCapitalTerm=function(v){if(!state.calc)return;const years=+v,s=simulate({...state.calc,years}),d=fsDeposit(state.calc,years),diff=s.economicIIS-d.value;
@@ -2140,6 +2162,7 @@ previewCapitalTerm=function(v){if(!state.calc)return;const years=+v,s=simulate({
 };
 
 const fsOriginalShow=showStep;
+const fsOriginalSelectMode=selectModePreview;
 function fsSyncFields(){
   const goal=state.mode==='goal';
   const contributionLead=document.querySelector('#contributions>.lead');
@@ -2152,21 +2175,18 @@ function fsSyncFields(){
   const f=$('fsFrequency');if(f){f.querySelector('option[value="none"]').disabled=goal;if(goal&&state.frequency==='none'){state.frequency='monthly';f.value='monthly'}else f.value=state.frequency}
   if($('fs-config'))$('fs-config').querySelector('.fs-intro').textContent=goal?'Укажите цель и исходные параметры. Расчётный взнос появится ниже.':'Укажите исходную сумму и план пополнений. Результат появится ниже.';
 }
+selectModePreview=function(mode){fsOriginalSelectMode(mode);fsSyncFields()};
 showStep=function(id){
-  if(id==='start'){
-    fsOriginalShow('start');state.step='start';return;
-  }
-  fsOriginalShow('result');state.step='result';fsSyncFields();
-  if(id!=='result'){
-    const panel=$(id)?.closest('.fs-panel');if(panel){panel.open=true;panel.scrollIntoView({block:'start',behavior:'smooth'})}
-  }
+  if(id==='result'){fsOriginalShow('result');state.step='result';return}
+  fsOriginalShow('start');state.step='start';fsSyncFields();
+  if(id!=='start'){const panel=$(id)?.closest('.fs-panel');panel?.scrollIntoView({block:'start',behavior:'smooth'})}
 };
-continueMode=function(){if(!state.mode)selectModePreview('capital');showStep('result')};
+continueMode=function(){document.querySelector('#fs-config')?.scrollIntoView({block:'start',behavior:'smooth'})};
 const fsOriginalRestart=restartCalculator;
 restartCalculator=function(){
   fsOriginalRestart();
   $('fs-output')?.classList.add('fs-output-hidden');
-  document.querySelectorAll('#fs-config>.fs-panel').forEach(panel=>panel.open=false);
+  document.querySelectorAll('#fs-config>.fs-panel').forEach(panel=>panel.open=true);
   const goal=$('fsGoal');if(goal)goal.value='';
   const frequency=$('fsFrequency');if(frequency)frequency.value='monthly';
   const first=$('returnChoices')?.querySelector('.choice');if(first)selectReturn(first,15,'Консервативный');
@@ -2197,12 +2217,13 @@ window.addEventListener('DOMContentLoaded',()=>{
   while(result.firstChild)output.append(result.firstChild);
   config.id='fs-config';config.innerHTML='<h2>Параметры плана</h2><p class="fs-intro"></p>';
   for(const [id,label] of [['capital-1','Стартовая сумма'],['goal-1','Цель'],['goal-2','Сумма цели'],['term','Срок'],['contributions','Пополнения'],['goal-initial','Первоначальный взнос'],['return','Доходность'],['tax','НДФЛ для вычета']]){
-    const step=$(id),details=document.createElement('details');details.className='fs-panel';details.innerHTML=`<summary>${label}</summary>`;details.append(step);config.append(details);
+    const step=$(id),details=document.createElement('details');details.className='fs-panel';details.open=true;details.innerHTML=`<summary>${label}</summary>`;details.append(step);config.append(details);
+    details.addEventListener('toggle',()=>{if(!details.open)details.open=true});
   }
   const action=document.createElement('button');action.type='button';action.id='fs-action';action.className='btn btn-primary';action.textContent='Показать мой план';action.addEventListener('click',fsCalculate);config.append(action);
-  result.append(config,output);
+  $('startContinue').hidden=true;$('start').insertBefore(config,$('startContinue'));result.append(output);
   const goalList=$('goalChoices'),goalSelect=document.createElement('select');goalSelect.className='fs-pick';goalSelect.id='fsGoal';goalSelect.setAttribute('aria-label','Выберите цель');
-  goalSelect.innerHTML='<option value="">Выберите цель</option>'+['Пенсия','Квартира','Авто','Путешествие','Детям','Своя цель'].map(x=>`<option value="${x}">${x}</option>`).join('');
+  goalSelect.innerHTML='<option value="">Выберите цель</option>'+['Пенсия','Квартира','Автомобиль','Путешествие','Детям','Своя цель'].map(x=>`<option value="${x}">${x}</option>`).join('');
   goalList.hidden=true;goalList.before(goalSelect);
   goalSelect.addEventListener('change',()=>{const v=goalSelect.value;if(v){const cards=[...goalList.querySelectorAll('.choice')];selectGoal(cards.find(x=>x.querySelector('.choice-name').textContent===v),v)}});
   const freqList=$('frequencyChoices'),freqSelect=document.createElement('select');freqSelect.className='fs-pick';freqSelect.id='fsFrequency';freqSelect.setAttribute('aria-label','Периодичность пополнения');
@@ -2210,7 +2231,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   freqList.hidden=true;freqList.before(freqSelect);freqSelect.value=state.frequency;
   freqSelect.addEventListener('change',()=>{const v=freqSelect.value,card=[...freqList.querySelectorAll('.choice')].find(x=>x.getAttribute('onclick')?.includes(`'${v}'`));if(card)selectFrequency(card,v);else{state.frequency=v;$('regularAmountField').classList.toggle('hidden',state.mode==='goal'||v==='none')}});
   const riskList=$('returnChoices'),risk=document.createElement('details');risk.className='fs-panel';risk.id='fsRisk';risk.innerHTML='<summary id="fsRiskSummary">Консервативный · 15%</summary>';
-  riskList.innerHTML='<button class="choice selected" type="button" onclick="selectReturn(this,15,\'Консервативный\')"><span>Консервативный<small>ПИФ, облигации</small></span><b>15%</b></button><button class="choice" type="button" onclick="selectReturn(this,25,\'Рациональный\')"><span>Рациональный<small>Облигации + акции</small></span><b>25%</b></button><button class="choice" type="button" onclick="selectReturn(this,45,\'Агрессивный\')"><span>Агрессивный<small>Акции, структурные продукты</small></span><b>45%</b></button><button class="choice" type="button" onclick="selectReturn(this,null,\'Своё значение\')"><span>Своё значение<small>Исходная возможность задать ставку</small></span><b>%</b></button>';
+  riskList.innerHTML='<button class="choice selected" type="button" onclick="selectReturn(this,15,\'Консервативный\')"><span>Консервативный<small>ПИФ, ОФЗ, Автоследование</small></span><b>15%</b></button><button class="choice" type="button" onclick="selectReturn(this,25,\'Рациональный\')"><span>Рациональный<small>ПИФ, акции + облигации</small></span><b>25%</b></button><button class="choice" type="button" onclick="selectReturn(this,45,\'Агрессивный\')"><span>Агрессивный<small>Акции, структурные продукты</small></span><b>45%</b></button><button class="choice" type="button" onclick="selectReturn(this,null,\'Своё значение\')"><span>Своё значение<small>Среднегодовая доходность по вашему сценарию</small></span><b>%</b></button>';
   const riskHost=riskList.parentElement;riskHost.insertBefore(risk,riskList);riskList.className='fs-risk-pick';risk.append(riskList);
   // The list was moved into the details above: keep the original ID and handlers.
   selectReturn(riskList.querySelector('.choice'),15,'Консервативный');
@@ -2218,11 +2239,11 @@ window.addEventListener('DOMContentLoaded',()=>{
   document.querySelector('#term>.lead').textContent='Выберите горизонт расчёта от 1 до 15 лет — исходите из своей цели и комфортного плана накоплений.';
   document.querySelector('#term .range-top .helper').textContent='От 1 до 15 лет';
   $('modeTabCapital').querySelector('span:last-child').textContent='От суммы';
-  document.querySelector('#start .lead').textContent='Выберите сценарий. Далее на одной странице вы зададите прежние параметры и увидите результат.';
+  document.querySelector('#start .lead').textContent='Выберите сценарий и сразу укажите параметры плана. Результат откроется на следующей странице.';
   if(!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)){
     $('openIisBtn').href='https://lk.bcs.ru/?popup=/create-account/iia';
     $('topUpBtn').href='https://lk.bcs.ru/?popup=/paying-sbp-qr/iia';
   }
-  fsSyncFields();
+  if(!state.mode)selectModePreview('capital');fsSyncFields();
 });
 </script>
